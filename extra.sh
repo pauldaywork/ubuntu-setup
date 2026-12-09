@@ -21,7 +21,7 @@ source "$DOTFILES/lib/common.sh"
 section "NVIDIA drivers"
 
 # Uncomment these lines if this machine has an NVIDIA GPU:
-# sudo apt install -y nvidia-driver-595-open linux-modules-nvidia-595-open-generic-hwe-26.04
+# sudo apt install -y nvidia-driver-620-open linux-modules-nvidia-620-open-generic-hwe-26.04
 warn "NVIDIA driver install is commented out in extra.sh — edit the script and uncomment if needed"
 
 # ─── Done ─────────────────────────────────────────────────────────────────────

@@ -95,7 +95,7 @@ bash extra.sh
 If the machine has an NVIDIA GPU, edit `extra.sh` and uncomment the NVIDIA lines before running it:
 
 ```bash
-# sudo apt install -y nvidia-driver-595-open linux-modules-nvidia-595-open-generic-hwe-26.04
+# sudo apt install -y nvidia-driver-620-open linux-modules-nvidia-620-open-generic-hwe-26.04
 ```
 
 
