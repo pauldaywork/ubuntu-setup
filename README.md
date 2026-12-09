@@ -82,7 +82,7 @@ The script will:
 - **Log into Claude Code**: run `claude` in a terminal
 - **Add your SSH key to GitHub**: the script prints the public key — paste it at https://github.com/settings/ssh/new
 - **Sign into Firefox** and add your password manager — the add-on policy leaves password managers and login add-ons out on purpose
-- **Run `bash extra.sh`** if the machine needs NVIDIA drivers (see below)
+- **Run `bash extra.sh`** to install NVIDIA drivers on a machine with an NVIDIA GPU (see below)
 
 ### 5. Optional extras
 
@@ -92,11 +92,7 @@ The script will:
 bash extra.sh
 ```
 
-If the machine has an NVIDIA GPU, edit `extra.sh` and uncomment the NVIDIA lines before running it:
-
-```bash
-# sudo apt install -y nvidia-driver-620-open linux-modules-nvidia-620-open-generic-hwe-26.04
-```
+It installs the NVIDIA driver (`nvidia-driver-620-open`) only if an NVIDIA GPU is present, read from sysfs like the container toolkit check, and skips it otherwise. Reboot afterwards.
 
 
 

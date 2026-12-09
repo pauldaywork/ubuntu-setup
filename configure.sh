@@ -69,7 +69,7 @@ MACHINE_TYPE_FILE="$USER_HOME/.config/niri/.machine-type"
 # DMI chassis types: 8 portable, 9 laptop, 10 notebook, 11 hand held,
 # 14 sub-notebook, 30 tablet, 31 convertible, 32 detachable. Some machines
 # report something useless there, so a battery is the fallback tell — same
-# read-sysfs-directly approach install.sh uses to spot an NVIDIA GPU.
+# read-sysfs-directly approach lib/common.sh uses to spot an NVIDIA GPU.
 is_laptop_hardware() {
     local chassis
     if [ -r /sys/class/dmi/id/chassis_type ]; then

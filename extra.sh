@@ -17,16 +17,19 @@ fi
 # shellcheck source=/dev/null
 source "$DOTFILES/lib/common.sh"
 
-# ─── NVIDIA — only if this machine has an NVIDIA GPU ──────────────────────────
+# ─── NVIDIA — only installed if an NVIDIA GPU is present ──────────────────────
 section "NVIDIA drivers"
 
-# Uncomment these lines if this machine has an NVIDIA GPU:
-# sudo apt install -y nvidia-driver-620-open linux-modules-nvidia-620-open-generic-hwe-26.04
-warn "NVIDIA driver install is commented out in extra.sh — edit the script and uncomment if needed"
+if ! has_nvidia_gpu; then
+    info "No NVIDIA GPU detected — skipping the driver"
+elif pkg_installed nvidia-driver-620-open; then
+    info "nvidia-driver-620-open already installed"
+else
+    info "NVIDIA GPU detected — installing the driver"
+    sudo apt install -y nvidia-driver-620-open linux-modules-nvidia-620-open-generic-hwe-26.04
+    warn "Reboot to load the NVIDIA driver"
+fi
 
 # ─── Done ─────────────────────────────────────────────────────────────────────
 section "Extras complete"
-echo ""
-info "Manual steps remaining:"
-echo "  1. If this machine has NVIDIA — uncomment the NVIDIA lines in this script and re-run"
 echo ""

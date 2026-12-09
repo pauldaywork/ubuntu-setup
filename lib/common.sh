@@ -34,6 +34,24 @@ pkg_installed() {
     [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = "installed" ]
 }
 
+# Read the PCI vendor/class straight from sysfs rather than shelling out to
+# lspci — pciutils isn't in APT_PACKAGES, and this works before any NVIDIA
+# driver is installed. 0x10de is NVIDIA; class 0x0300xx is a VGA controller and
+# 0x0302xx a 3D controller (compute cards with no display output).
+has_nvidia_gpu() {
+    local dev vendor class
+    for dev in /sys/bus/pci/devices/*; do
+        [ -r "$dev/vendor" ] && [ -r "$dev/class" ] || continue
+        read -r vendor < "$dev/vendor"
+        [ "$vendor" = "0x10de" ] || continue
+        read -r class < "$dev/class"
+        case "$class" in
+            0x0300*|0x0302*) return 0 ;;
+        esac
+    done
+    return 1
+}
+
 snap_install() {
     local pkg="$1"; shift
     if snap list "$pkg" &>/dev/null 2>&1; then
