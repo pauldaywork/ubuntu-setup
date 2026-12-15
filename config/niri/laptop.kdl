@@ -54,3 +54,13 @@ binds {
     XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 }
+
+// Render on the NVIDIA GPU (renderD129 here; renderD128 is the Intel one).
+// Every external port is wired to it, so external screens get frames without a
+// copy from the Intel GPU, which made them lag and threw their vblanks off
+// (niri issue #3095). The cost: the NVIDIA GPU stays awake to draw the built-in
+// screen too, so battery life drops undocked, and apps take ~0.5 GB of its
+// VRAM. Read only when niri starts.
+debug {
+    render-drm-device "/dev/dri/renderD129"
+}
