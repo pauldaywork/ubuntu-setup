@@ -13,11 +13,13 @@ output "eDP-1" {
     position x=1280 y=0
 }
 
-// The Kogan ultrawide the laptop docks to. Its EDID prefers 60 Hz, so niri
-// picks that unless told otherwise. Matched by make/model rather than
-// connector: it has come up as both HDMI-A-1 and DP-1.
+// The Kogan ultrawide the laptop docks to. Matched by make/model rather than
+// connector: it has come up as both HDMI-A-1 and DP-1. Its EDID offers 100 Hz,
+// but over HDMI that leaves the screen blank, and niri can't match make/model
+// and connector together to keep 100 Hz for DisplayPort alone, so it runs at
+// the 60 Hz it prefers.
 output "KOGAN AUSTRALIA PTY LTD KAMN34FXQULA Unknown" {
-    mode "3440x1440@100.000"
+    mode "3440x1440@59.999"
 }
 
 // The desk's HDMI matrix (see desktop.kdl). Its EDID prefers 3840x2160@30.000,
