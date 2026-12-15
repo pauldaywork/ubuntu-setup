@@ -20,6 +20,14 @@ output "eDP-1" {
 // the 60 Hz it prefers.
 output "KOGAN AUSTRALIA PTY LTD KAMN34FXQULA Unknown" {
     mode "3440x1440@59.999"
+
+    // New windows open a third wide here (~1150px), about what the profiles'
+    // defaults give on the 1920px built-in screen; full widths are far too
+    // wide on 3440px. Only the default changes: a column keeps its proportion
+    // when its workspace moves between screens.
+    layout {
+        default-column-width { proportion 0.33333; }
+    }
 }
 
 // The desk's HDMI matrix (see desktop.kdl). Its EDID prefers 3840x2160@30.000,
