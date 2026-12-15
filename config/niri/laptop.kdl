@@ -20,6 +20,14 @@ output "KOGAN AUSTRALIA PTY LTD KAMN34FXQULA Unknown" {
     mode "3440x1440@100.000"
 }
 
+// The desk's HDMI matrix (see desktop.kdl). Its EDID prefers 3840x2160@30.000,
+// which the screen behind it rejects; the 29.970 the desktop uses works.
+// Scale 1.5, as on the desktop: it reads like a 2560x1440 screen.
+output "HardCom Elektronik & Datateknik HDMI MATRIX 0x00000001" {
+    mode "3840x2160@29.970"
+    scale 1.5
+}
+
 binds {
     // Mod+Alt+D is the display toggle on every machine; here it moves every
     // workspace to the external monitor, or back to the built-in screen when
