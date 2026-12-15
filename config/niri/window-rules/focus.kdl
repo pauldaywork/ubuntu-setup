@@ -86,9 +86,13 @@ window-rule {
 // override a value but not unset it), and niri draws the background effect
 // without the window's opacity, so at opacity 0 those still paint a grainy,
 // oversaturated patch on the wallpaper. With all four neutral, niri skips the
-// effect entirely.
+// effect entirely. The focus ring goes too: with draw-border-with-background
+// its colour also fills the window's whole rectangle, and opacity doesn't fade
+// it, so a hidden window — the terminal behind the task panel — left a dark
+// shape.
 window-rule {
     match is-focused=false
+    focus-ring { off; }
     background-effect {
         xray false
         blur false
