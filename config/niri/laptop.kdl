@@ -1,4 +1,5 @@
-// What only laptops get: the built-in screen and the keys that drive it.
+// What only laptops get: the built-in screen, the keys that drive it, and no
+// middle click.
 // configure.sh deploys this on machines it takes for laptops (see "Machine
 // type" in CONTEXT.md) and appends `include "laptop.kdl"` to config.kdl there;
 // a desktop has neither.
@@ -61,7 +62,17 @@ binds {
     // brightnessctl, matching the backlight module's scroll in laptop.jsonc.
     XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    // The touchpad's middle click pastes, opens links in new tabs and closes
+    // tabs whenever three fingers land. libinput makes it after the kernel (so
+    // keyd can't catch it) and can't turn the three-finger tap or click off.
+    // This swallows every middle click, the touchpad's three-finger tap and
+    // click included; middle-emulation in config.kdl drops the centre area.
+    // niri can't bind per device, so a mouse plugged into the laptop loses
+    // its middle click too.
+    MouseMiddle hotkey-overlay-title=null { spawn "true"; }
 }
+
 
 // Render on the NVIDIA GPU (renderD129 here; renderD128 is the Intel one).
 // Every external port is wired to it, so external screens get frames without a

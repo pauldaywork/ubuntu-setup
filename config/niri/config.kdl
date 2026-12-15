@@ -44,6 +44,10 @@ input {
         // drag false
         // drag-lock
         natural-scroll
+        // Makes libinput drop the clickpad's centre middle-button area; the
+        // laptop.kdl MouseMiddle bind swallows the rest of the touchpad's
+        // middle click. A touchpad section never affects a mouse.
+        middle-emulation
         // accel-speed 0.2
         // accel-profile "flat"
         // scroll-method "two-finger"
