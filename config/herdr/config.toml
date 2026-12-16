@@ -81,3 +81,8 @@ key = "prefix+shift+b"
 type = "plugin_action"
 command = "speak.close"
 description = "speak: stop and close the text, captions and player panes"
+
+# Show images that programs inside a pane draw with the kitty graphics
+# protocol, which ghostty supports. Off by default in herdr while experimental.
+[experimental]
+kitty_graphics = true
